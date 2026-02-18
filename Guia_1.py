@@ -1,199 +1,155 @@
-# ================================
-# CALCULADORA CIENTÍFICA ACUMULATIVA
-# Ingeniería Mecatrónica - 3er semestre
-# ================================
-
 import math
+class Calculadora:
 
-# -------------------------------
-# FUNCIONES MATEMÁTICAS
-# -------------------------------
+    def __init__(self, valor_inicial=0):
+        self.resultado = valor_inicial
 
-def suma(a, b):
-    return a + b
+    def sumar(self, valor):
+        self.resultado += valor
 
-def resta(a, b):
-    return a - b
+    def restar(self, valor):
+        self.resultado -= valor
 
-def multiplicacion(a, b):
-    return a * b
+    def multiplicar(self, valor):
+        self.resultado *= valor
 
-def division(a, b):
-    if b == 0:
-        raise ZeroDivisionError("No se puede dividir entre cero.")
-    return a / b
+    def dividir(self, valor):
+        if valor == 0:
+            raise ValueError("Error: No se puede dividir por cero.")
+        self.resultado /= valor
 
-def seno(x):
-    return math.sin(math.radians(x))
+    def seno(self):
+        self.resultado = math.sin(math.radians(self.resultado))
 
-def coseno(x):
-    return math.cos(math.radians(x))
+    def coseno(self):
+        self.resultado = math.cos(math.radians(self.resultado))
 
-def tangente(x):
-    return math.tan(math.radians(x))
+    def tangente(self):
+        self.resultado = math.tan(math.radians(self.resultado))
 
-def raiz_enesima(a, n):
-    if n == 0:
-        raise ValueError("El índice no puede ser cero.")
-    return a ** (1/n)
+    def potencia(self, exponente):
+        self.resultado = self.resultado ** exponente
 
-def potencia_enesima(a, n):
-    return a ** n
+    def raiz(self, indice):
+        if self.resultado < 0 and indice % 2 == 0:
+            raise ValueError("Error: Resultado imaginario.")
+        self.resultado = self.resultado ** (1/indice)
 
-def factorial(n):
-    if n < 0:
-        raise ValueError("No existe factorial negativo.")
-    resultado = 1
-    for i in range(1, n + 1):
-        resultado *= i
-    return resultado
+    def factorial(self):
+        if self.resultado < 0 or not float(self.resultado).is_integer():
+            raise ValueError("Error: Solo enteros positivos.")
+        self.resultado = math.factorial(int(self.resultado))
 
-def fibonacci(n):
-    if n < 0:
-        raise ValueError("No existe Fibonacci negativo.")
-    a, b = 0, 1
-    for _ in range(n):
-        a, b = b, a + b
-    return a
+    def fibonacci(self, n):
+        if n < 0:
+            raise ValueError("Error: No existe Fibonacci negativo.")
+        a, b = 0, 1
+        for _ in range(n):
+            a, b = b, a + b
+        self.resultado = a
 
-def mcm(a, b):
-    if a == 0 or b == 0:
-        return 0
-    return abs(a * b) // math.gcd(a, b)
+    def mcd(self, a, b):
+        self.resultado = math.gcd(a, b)
 
-def mcd(a, b):
-    return math.gcd(a, b)
+    def mcm(self, a, b):
+        self.resultado = abs(a*b) // math.gcd(a, b)
 
-def calcular_iva(precio, porcentaje):
-    iva = precio * (porcentaje / 100)
-    total = precio + iva
-    return iva, total
+    def calcular_iva(self, porcentaje):
+        self.resultado = self.resultado * (1 + porcentaje/100)
 
+    def mostrar(self):
+        print(f"\nResultado actual: {self.resultado}")
+        
+def menu():
+    print("\n     CALCULADORA ACUMULATIVA     ")
+    print("1. Sumar")
+    print("2. Restar")
+    print("3. Multiplicar")
+    print("4. Dividir")
+    print("5. Seno")
+    print("6. Coseno")
+    print("7. Tangente")
+    print("8. Potencia")
+    print("9. Raíz enésima")
+    print("10. Factorial")
+    print("11. Fibonacci")
+    print("12. MCD")
+    print("13. MCM")
+    print("14. Calcular IVA")
+    print("15. Reiniciar resultado")
+    print("0. Salir")
 
-# -------------------------------
-# FUNCIÓN PRINCIPAL
-# -------------------------------
+def main():
 
-def calculadora():
-
-    acumulador = 0
-    historial = []
+    valor_inicial = float(input("Ingrese valor inicial: "))
+    calc = Calculadora(valor_inicial)
 
     while True:
-
-        print("\n" + "="*45)
-        print("      CALCULADORA CIENTÍFICA ACUMULATIVA")
-        print("="*45)
-        print("Resultado acumulado actual:", acumulador)
-        print("="*45)
-        print("1.  Suma")
-        print("2.  Resta")
-        print("3.  Multiplicación")
-        print("4.  División")
-        print("5.  Seno")
-        print("6.  Coseno")
-        print("7.  Tangente")
-        print("8.  Raíz enésima")
-        print("9.  Potencia enésima")
-        print("10. Factorial")
-        print("11. Fibonacci")
-        print("12. MCM")
-        print("13. MCD")
-        print("14. Calcular IVA")
-        print("15. Ver historial")
-        print("0.  Salir")
-        print("="*45)
-
-        opcion = input("Seleccione una opción: ")
-
         try:
+            menu()
+            opcion = int(input("Seleccione opción: "))
 
-            # OPERACIONES BINARIAS USAN EL ACUMULADOR
-            if opcion == "1":
-                b = float(input("Ingrese el número a sumar: "))
-                acumulador = suma(acumulador, b)
-                historial.append(f"Suma con {b}")
-
-            elif opcion == "2":
-                b = float(input("Ingrese el número a restar: "))
-                acumulador = resta(acumulador, b)
-                historial.append(f"Resta con {b}")
-
-            elif opcion == "3":
-                b = float(input("Ingrese el número a multiplicar: "))
-                acumulador = multiplicacion(acumulador, b)
-                historial.append(f"Multiplicación con {b}")
-
-            elif opcion == "4":
-                b = float(input("Ingrese el número divisor: "))
-                acumulador = division(acumulador, b)
-                historial.append(f"División entre {b}")
-
-            elif opcion == "5":
-                acumulador = seno(acumulador)
-                historial.append("Seno")
-
-            elif opcion == "6":
-                acumulador = coseno(acumulador)
-                historial.append("Coseno")
-
-            elif opcion == "7":
-                acumulador = tangente(acumulador)
-                historial.append("Tangente")
-
-            elif opcion == "8":
-                n = int(input("Ingrese el índice de la raíz: "))
-                acumulador = raiz_enesima(acumulador, n)
-                historial.append(f"Raíz {n}")
-
-            elif opcion == "9":
-                n = float(input("Ingrese el exponente: "))
-                acumulador = potencia_enesima(acumulador, n)
-                historial.append(f"Potencia {n}")
-
-            elif opcion == "10":
-                n = int(input("Ingrese el número: "))
-                acumulador = factorial(n)
-                historial.append(f"Factorial de {n}")
-
-            elif opcion == "11":
-                n = int(input("Ingrese la posición Fibonacci: "))
-                acumulador = fibonacci(n)
-                historial.append(f"Fibonacci {n}")
-
-            elif opcion == "12":
-                a = int(input("Ingrese el primer número: "))
-                b = int(input("Ingrese el segundo número: "))
-                acumulador = mcm(a, b)
-                historial.append(f"MCM {a},{b}")
-
-            elif opcion == "13":
-                a = int(input("Ingrese el primer número: "))
-                b = int(input("Ingrese el segundo número: "))
-                acumulador = mcd(a, b)
-                historial.append(f"MCD {a},{b}")
-
-            elif opcion == "14":
-                precio = float(input("Ingrese el precio: "))
-                porcentaje = float(input("Ingrese el porcentaje de IVA: "))
-                iva, total = calcular_iva(precio, porcentaje)
-                acumulador = total
-                historial.append("Cálculo IVA")
-
-            elif opcion == "15":
-                print("\nHistorial de operaciones:")
-                for op in historial:
-                    print("-", op)
-
-            elif opcion == "0":
-                print("Gracias por usar la calculadora.")
+            if opcion == 0:
+                print("Calculadora cerrada.")
                 break
+
+            elif opcion == 1:
+                calc.sumar(float(input("Valor: ")))
+
+            elif opcion == 2:
+                calc.restar(float(input("Valor: ")))
+
+            elif opcion == 3:
+                calc.multiplicar(float(input("Valor: ")))
+
+            elif opcion == 4:
+                calc.dividir(float(input("Valor: ")))
+
+            elif opcion == 5:
+                calc.seno()
+
+            elif opcion == 6:
+                calc.coseno()
+
+            elif opcion == 7:
+                calc.tangente()
+
+            elif opcion == 8:
+                calc.potencia(float(input("Exponente: ")))
+
+            elif opcion == 9:
+                calc.raiz(float(input("Índice: ")))
+
+            elif opcion == 10:
+                calc.factorial()
+
+            elif opcion == 11:
+                calc.fibonacci(int(input("Posición n: ")))
+
+            elif opcion == 12:
+                a = int(input("Número 1: "))
+                b = int(input("Número 2: "))
+                calc.mcd(a, b)
+
+            elif opcion == 13:
+                a = int(input("Número 1: "))
+                b = int(input("Número 2: "))
+                calc.mcm(a, b)
+
+            elif opcion == 14:
+                calc.calcular_iva(float(input("Porcentaje IVA: ")))
+
+            elif opcion == 15:
+                calc.resultado = 0
+                print("Resultado reiniciado.")
 
             else:
                 print("Opción inválida.")
 
-        except Exception as e:
-            print("Error:", e)
+            calc.mostrar()
 
+        except ValueError as e:
+            print(e)
 
-calculadora()
+if __name__ == "__main__":
+    main()
